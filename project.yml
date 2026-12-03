@@ -1,6 +1,6 @@
 name: Unring
 options:
-  bundleIdPrefix: software.everydaythings
+  bundleIdPrefix: ca.denhoff
   deploymentTarget:
     macOS: "14.2"
   xcodeVersion: "16.0"
@@ -18,7 +18,8 @@ targets:
     settings:
       base:
         PRODUCT_NAME: Unring
-        PRODUCT_BUNDLE_IDENTIFIER: software.everydaythings.unring
+        PRODUCT_BUNDLE_IDENTIFIER: ca.denhoff.unring
+        ARCHS: arm64
         INFOPLIST_FILE: Unring/Resources/Info.plist
         CODE_SIGN_ENTITLEMENTS: Unring/Resources/Unring.entitlements
         CODE_SIGN_STYLE: Automatic

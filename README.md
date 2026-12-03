@@ -25,7 +25,7 @@ cargo test --manifest-path rust/unring-core/Cargo.toml
 ```
 
 ## Signed & Notarized Releases (GitHub Actions)
-The [Release workflow](.github/workflows/release.yml) builds a **Universal (`arm64` + `x86_64`)** signed & notarized `.dmg` and `.zip` and publishes them to GitHub Releases.
+The [Release workflow](.github/workflows/release.yml) builds an **Apple Silicon (`arm64`)** signed & notarized `.dmg` and `.zip` and publishes them to GitHub Releases.
 
 Required repository secrets:
 - `APPLE_CERTIFICATE` — Base64-encoded `.p12` of your **Developer ID Application** certificate

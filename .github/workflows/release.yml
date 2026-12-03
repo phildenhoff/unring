@@ -85,8 +85,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" Unring/Resources/Info.plist
           sed -i '' "s/^version = \".*\"/version = \"${VERSION%%-*}\"/" rust/unring-core/Cargo.toml
 
-      - name: Install Rust targets
-        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Install Rust arm64 target
+        run: rustup target add aarch64-apple-darwin
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -162,9 +162,8 @@ jobs:
           chmod 600 "$KEY_FILE"
           echo "APPLE_API_KEY_PATH=$KEY_FILE" >> "$GITHUB_ENV"
 
-      - name: Build & sign universal Unring.app
+      - name: Build & sign Unring.app (arm64)
         env:
-          UNRING_UNIVERSAL: "1"
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
         run: |
           set -euo pipefail
@@ -178,8 +177,7 @@ jobs:
             -scheme Unring \
             -configuration Release \
             -derivedDataPath build/DerivedData \
-            ARCHS="arm64 x86_64" \
-            ONLY_ACTIVE_ARCH=NO \
+            ARCHS=arm64 \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="$APPLE_SIGNING_IDENTITY" \
             PROVISIONING_PROFILE_SPECIFIER="" \
@@ -207,8 +205,8 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           APP_PATH="build/DerivedData/Build/Products/Release/Unring.app"
-          DMG_PATH="dist/Unring-${VERSION}-universal.dmg"
-          ZIP_PATH="dist/Unring-${VERSION}-universal.zip"
+          DMG_PATH="dist/Unring-${VERSION}-arm64.dmg"
+          ZIP_PATH="dist/Unring-${VERSION}-arm64.zip"
 
           # 1. Notarize & staple the .app bundle via temporary zip so both .zip and .dmg contain a stapled .app
           TMP_ZIP="$RUNNER_TEMP/Unring-notarize.zip"
@@ -243,7 +241,7 @@ jobs:
           xcrun stapler validate "$DMG_PATH"
 
           # 4. Generate SHA-256 checksums
-          (cd dist && shasum -a 256 "Unring-${VERSION}-universal.dmg" "Unring-${VERSION}-universal.zip" > SHA256SUMS.txt)
+          (cd dist && shasum -a 256 "Unring-${VERSION}-arm64.dmg" "Unring-${VERSION}-arm64.zip" > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
       - name: Publish GitHub Release
@@ -260,8 +258,8 @@ jobs:
           fi
 
           gh release create "v${VERSION}" \
-            dist/Unring-${VERSION}-universal.dmg \
-            dist/Unring-${VERSION}-universal.zip \
+            dist/Unring-${VERSION}-arm64.dmg \
+            dist/Unring-${VERSION}-arm64.zip \
             dist/SHA256SUMS.txt \
             --title "Unring v${VERSION}" \
             --generate-notes \
