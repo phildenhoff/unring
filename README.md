@@ -4,7 +4,11 @@
 
 Unring is a lightweight, native macOS menu bar app that surgically carves out your exact tinnitus frequency from your Mac's audio in real time — and layers real rain, thunder, and pitch-tunable noise whenever you want relief.
 
-![Unring Monitor Window and Menu Bar Popover](docs/assets/unring-hero.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/unring-hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/unring-hero-light.png">
+  <img alt="Unring Monitor Window and Menu Bar Popover" src="docs/assets/unring-hero-light.png">
+</picture>
 
 ## Download
 
