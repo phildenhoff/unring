@@ -1,0 +1,22 @@
+# Xcode & build outputs
+build/
+DerivedData/
+Unring.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+Local.xcconfig
+
+# Rust build outputs
+rust/unring-core/target/
+
+# Release artifacts & secrets
+*.dmg
+*.zip
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+# macOS
+.DS_Store
