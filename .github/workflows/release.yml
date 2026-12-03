@@ -31,7 +31,7 @@ jobs:
       prerelease: ${{ steps.version.outputs.prerelease }}
       release_type: ${{ steps.version.outputs.release_type }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Compute release version
         id: version
@@ -72,7 +72,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Apply version to project files
         env:
